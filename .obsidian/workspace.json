@@ -6,6 +6,7 @@
       {
         "id": "fd874bbe67cd22a3",
         "type": "tabs",
+        "dimension": 74.65753424657534,
         "children": [
           {
             "id": "7819d34b1a5726a8",
@@ -13,12 +14,54 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Unity性能优化/03 内存与GC.md",
+                "file": "Git.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "03 内存与GC"
+              "title": "Git"
+            }
+          },
+          {
+            "id": "dc8b4f9b8f2af2d3",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "file:/Users/dl/.codex/AGENTS.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "AGENTS"
+            }
+          }
+        ],
+        "currentTab": 1
+      },
+      {
+        "id": "5e0c2c4726e4e18e",
+        "type": "tabs",
+        "dimension": 25.34246575342466,
+        "children": [
+          {
+            "id": "a4d583c27a7dda39",
+            "type": "leaf",
+            "state": {
+              "type": "mindmap-editor",
+              "state": {
+                "file": "file:/Users/dl/.codex/AGENTS.md",
+                "hideCompleted": false,
+                "showBodyText": false,
+                "zoom": 0.8940200934204293,
+                "viewport": {
+                  "zoom": 0.8940200934204293,
+                  "left": 2860,
+                  "top": 2742.5
+                }
+              },
+              "icon": "workflow",
+              "title": "Mind map: AGENTS"
             }
           }
         ]
@@ -99,7 +142,6 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Unity性能优化/03 内存与GC.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -161,7 +203,6 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Unity性能优化/03 内存与GC.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -175,7 +216,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -185,44 +227,67 @@
       "daily-notes:打开/创建今天的日记": false,
       "templates:插入模板": false,
       "command-palette:打开命令面板": false,
-      "bases:新建数据库": false
+      "bases:新建数据库": false,
+      "mindmap-editor:Open mind map": false,
+      "zk-prefixer:创建时间戳笔记": false,
+      "random-note:开始漫游笔记": false
     }
   },
-  "active": "7819d34b1a5726a8",
+  "active": "a4d583c27a7dda39",
   "lastOpenFiles": [
-    "未命名.base",
-    "Unity性能优化/GPU Mask与铺地火焰.md",
-    "Unity性能优化/UGUI架构与事件顺序.md",
-    "2026-11-26.md",
-    "云端交接/00 云端继续前先读.md",
-    "云端交接/历史会话原文/03 分支 · 讲解 Unity 内存原理.md",
-    "云端交接/历史会话原文/02 场景的流式加载.md",
-    "云端交接/历史会话原文/01 分支 · 场景的流式加载.md",
-    "欢迎.md",
-    "云端交接/缺口及补齐办法.md",
-    "未命名 1.base",
-    "专注力示例/专注力.md",
+    "日志",
+    "file:/Users/dl/.codex/AGENTS.md",
+    "Git.md",
+    "Unity性能优化/30 学习与任务/任务总览.md",
+    "Unity性能优化/30 学习与任务/优化方向补充与学习路线.md",
+    "Unity性能优化/30 学习与任务/未讨论与待核实路线.md",
+    "Unity性能优化/20 专项实践/UGUI架构与事件顺序.md",
+    "Unity性能优化/00 导航/知识体系脑图.md",
+    "Unity性能优化/00 导航/架构与联网.md",
     "Unity性能优化/00 知识库首页.md",
-    "Unity性能优化/01 GPU与渲染.md",
-    "Unity性能优化/参考资料与版本边界.md",
-    "专注力示例/番茄工作法.md",
-    "Unity性能优化/文件核验报告.md",
-    "云端交接/历史会话原文/36 xLua Lua.txt 处理解释.md",
-    "云端交接/历史会话原文/35 Streambuilder减少GC原因.md",
-    "云端交接/历史会话原文/34 Unity GPU Instancing 示例.md",
-    "云端交接/历史会话原文/33 MVP 和 MVC 区别.md",
-    "云端交接/历史会话原文/32 层级状态机原理.md",
-    "云端交接/历史会话原文/31 取消Unity场景加载.md",
-    "云端交接/历史会话原文/30 Unity yield return 讲解.md",
-    "云端交接/历史会话原文/29 INotifyPropertyChanged简介.md",
-    "云端交接/历史会话原文/28 TCP 粘包解析.md",
-    "云端交接/历史会话原文/27 Unity 粒子系统对象池.md",
-    "云端交接/文件清单与校验.json",
-    "云端交接/当前聊天可见消息.json",
-    "云端交接/历史会话返回原文.json",
-    "云端交接/历史会话原文",
-    "云端交接",
-    "Unity性能优化",
-    "专注力示例"
+    "Unity性能优化/图谱/01 GPU与渲染 导图.canvas",
+    "Unity性能优化/核验截图/Obsidian-分级总览.png",
+    "Unity性能优化/06 异步与生命周期.md",
+    "Unity性能优化/核验截图/Obsidian-模块分图.png",
+    "Unity性能优化/核验截图/表格与层级实测.json",
+    "Unity性能优化/核验截图/分级图谱实测.json",
+    "Unity性能优化/核验截图/Obsidian-学习首页.png",
+    "Unity性能优化/核验截图/Obsidian-关联说明.png",
+    "Unity性能优化/核验截图/Obsidian-修正后原文表格.png",
+    "Unity性能优化/核验截图/Obsidian-修正后专项层级.png",
+    "Unity性能优化/核验截图",
+    "Unity性能优化/工具/知识结构.json",
+    "Unity性能优化/工具/verify_structure.py",
+    "Unity性能优化/工具/test_markdown_structure.py",
+    "Unity性能优化/工具/markdown_structure.py",
+    "Unity性能优化/图谱/模块依赖图.canvas",
+    "Unity性能优化/图谱/学习总览.canvas",
+    "Unity性能优化/图谱/专项实践地图.canvas",
+    "Unity性能优化/图谱/10 MMO架构与网络 导图.canvas",
+    "Unity性能优化/图谱/09 角色动画与特效 导图.canvas",
+    "Unity性能优化/图谱/08 UGUI与交互 导图.canvas",
+    "Unity性能优化/图谱/07 场景流式与地形 导图.canvas",
+    "Unity性能优化/图谱/06 异步与生命周期 导图.canvas",
+    "Unity性能优化/图谱/05 Addressables与AssetBundle 导图.canvas",
+    "Unity性能优化/图谱",
+    "Unity性能优化/90 核验记录/知识点逐项核验.md",
+    "Unity性能优化/90 核验记录/知识关联核验.md",
+    "Unity性能优化/90 核验记录/文件核验报告.md",
+    "Unity性能优化/90 核验记录",
+    "Unity性能优化/80 历史与来源/逐份原文核对记录.md",
+    "Unity性能优化/80 历史与来源/技术核验来源.md",
+    "Unity性能优化/80 历史与来源/参考资料与版本边界.md",
+    "Unity性能优化/80 历史与来源/历史问题索引.md",
+    "Unity性能优化/80 历史与来源/历史检索与整理说明.md",
+    "Unity性能优化/80 历史与来源/历史原问覆盖与缺口.md",
+    "Unity性能优化/80 历史与来源",
+    "Unity性能优化/30 学习与任务/学习任务脑图.md",
+    "Unity性能优化/20 专项实践/架构线程与代码实践.md",
+    "Unity性能优化/20 专项实践/无Loading副本与预加载卡顿.md",
+    "Unity性能优化/20 专项实践/建筑ID与连续数组索引.md",
+    "Unity性能优化/20 专项实践/场景UI分辨率与RT带宽.md",
+    "Unity性能优化/20 专项实践/GPU Mask与铺地火焰.md",
+    "Unity性能优化/核验截图/Obsidian-脑图放大.png",
+    "Unity性能优化/核验截图/Obsidian-任务总览.png"
   ]
 }

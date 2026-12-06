@@ -118,6 +118,32 @@ tmux kill-server
 
 `kill-window` 会终止窗口中的程序，`kill-session` 会终止会话中的所有窗口和程序，`kill-server` 会终止当前 tmux 服务管理的全部会话。执行前先用 `tmux ls` 确认目标。
 
+## 双 CodeBuddy 会话工具
+
+本机提供 `codebuddy-dual-tmux` 工具，用于启动两个独立的 CodeBuddy tmux 会话：
+
+- `dsf` 使用 `deepseek-v4.1-flash`。
+- `hyf` 使用 `hy4flash-free`。
+
+```bash
+# 创建两个会话并启动对应模型
+codebuddy-dual-tmux start
+
+# 查看两个会话的 pane、进程和命令
+codebuddy-dual-tmux status
+
+# 连接 DeepSeek Flash 会话
+codebuddy-dual-tmux attach dsf
+
+# 连接 HY Free 会话
+codebuddy-dual-tmux attach hyf
+
+# 停止并删除两个会话
+codebuddy-dual-tmux stop
+```
+
+`start` 只创建不存在的会话，不会覆盖正在运行的 CodeBuddy。要在两个终端中分别查看两个会话，需要在两个 Terminal 标签中分别执行 `codebuddy-dual-tmux attach dsf` 和 `codebuddy-dual-tmux attach hyf`。工具脚本位于 `~/.local/bin/codebuddy-dual-tmux`，并通过 `~/.codebuddy/bin/codebuddy-dual-tmux` 提供 PATH 内的命令。
+
 ## 彻底关闭会话
 
 在普通终端中执行：

@@ -57,7 +57,7 @@ tmux attach -t ai
 
 ## 窗口切换
 
-以下操作都在 tmux 内执行：先按 `Control + b` 并松开，再按第二个键。
+以下操作都在 tmux 内执行：先按前缀键 `Control + b`（Mac 上是 Control 键 + b，不是 Command），松开后再按第二个键。
 
 | 第二个键 | 作用 |
 | --- | --- |
@@ -77,6 +77,7 @@ tmux attach -t ai
 | `"` | 上下分割当前窗口 |
 | `o` | 切换到下一个 pane |
 | 方向键 | 切换到对应方向的 pane |
+| `;` | 切回上一次所在的 pane |
 | `x` | 关闭当前 pane |
 | `z` | 放大或恢复当前 pane |
 | `q` | 短暂显示 pane 编号 |
@@ -118,31 +119,33 @@ tmux kill-server
 
 `kill-window` 会终止窗口中的程序，`kill-session` 会终止会话中的所有窗口和程序，`kill-server` 会终止当前 tmux 服务管理的全部会话。执行前先用 `tmux ls` 确认目标。
 
-## 双 CodeBuddy 会话工具
+## CodeBuddy 多会话工具
 
-本机提供 `codebuddy-dual-tmux` 工具，用于启动两个独立的 CodeBuddy tmux 会话：
+本机提供 `codebuddy-dual-tmux` 工具，用 tmux 启动独立的 CodeBuddy 会话。`~/.zshrc` 里加了同名 `tmux` 函数，提供短入口 `tmux cb`；除 `cb` 外，其余 `tmux` 参数照常透传给真实 tmux。
 
-- `dsf` 使用 `deepseek-v4.1-flash`。
-- `hyf` 使用 `hy4flash-free`。
+- `dsf*` 使用 `deepseek-v4.1-flash`。
+- `hyf*` 使用 `hy4flash-free`。
+- 不带参数默认创建 `dsf1 dsf2 dsf3 dsf4Git hyf` 五个会话。
 
 ```bash
-# 创建两个会话并启动对应模型
-codebuddy-dual-tmux start
+# 创建默认五个会话
+tmux cb -s
 
-# 查看两个会话的 pane、进程和命令
-codebuddy-dual-tmux status
+# 创建指定名称的会话
+tmux cb -s dsf1 dsf2
 
-# 连接 DeepSeek Flash 会话
-codebuddy-dual-tmux attach dsf
+# 查看状态
+tmux cb -l
 
-# 连接 HY Free 会话
-codebuddy-dual-tmux attach hyf
+# 连接指定会话
+tmux cb -a dsf1
 
-# 停止并删除两个会话
-codebuddy-dual-tmux stop
+# 停止全部或指定会话
+tmux cb -x
+tmux cb -x dsf1
 ```
 
-`start` 只创建不存在的会话，不会覆盖正在运行的 CodeBuddy。要在两个终端中分别查看两个会话，需要在两个 Terminal 标签中分别执行 `codebuddy-dual-tmux attach dsf` 和 `codebuddy-dual-tmux attach hyf`。工具脚本位于 `~/.local/bin/codebuddy-dual-tmux`，并通过 `~/.codebuddy/bin/codebuddy-dual-tmux` 提供 PATH 内的命令。
+等价的长命令是 `codebuddy-dual-tmux start|status|attach|stop`。`start` 只创建不存在的会话，不会覆盖正在运行的 CodeBuddy。每个会话是独立 tmux 会话，可在不同 Terminal 标签分别 attach。工具脚本位于 `~/.local/bin/codebuddy-dual-tmux`，并通过 `~/.codebuddy/bin/codebuddy-dual-tmux` 提供 PATH 内的命令。
 
 ## 彻底关闭会话
 
@@ -160,3 +163,22 @@ tmux kill-session -t ai
 在 tmux 会话中运行 CodeBuddy 后，Codex 可以向指定面板发送任务并读取输出，你也可以通过连接同一个会话查看。每个 CLI 是独立进程；多个 CLI 同时修改同一项目文件时，需要协调任务范围。
 
 本机已安装 tmux 3.8，程序位于 `~/.codebuddy/bin/tmux`。版本可用 `tmux -V` 查看。
+
+## 鼠标模式
+
+本机 tmux 3.8 默认 `mouse on`，鼠标事件由 tmux 接管。好处是滚轮能滚动 tmux 的回滚缓冲；代价是在 VS Code 集成终端里，单击文字会把光标定位到输入行，拖拽选字必须按 `Option` 绕过且变成列选择，复制会带出多余文字。
+
+当前保持默认 `mouse on`（未创建 `~/.tmux.conf`），因为上下滚动历史比选字复制更常用。
+
+```bash
+# 查看当前状态
+tmux show -g mouse
+
+# 临时关闭（当前 server 立即生效）
+tmux set -g mouse off
+
+# 恢复
+tmux set -g mouse on
+```
+
+写入 `~/.tmux.conf` 的 `set -g mouse off` 可持久化关闭，但有副作用：**滚轮交给 VS Code 终端后滚不到 tmux 的回滚缓冲**（tmux 把内容画在 pane 里，VS Code 只看到当前屏幕）。若确实要关闭又需要翻历史，可用 `前缀键 + [` 进入复制模式后按 PageUp/PageDown 滚动。

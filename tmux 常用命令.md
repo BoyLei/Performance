@@ -168,7 +168,7 @@ tmux kill-session -t ai
 
 本机 tmux 3.8 默认 `mouse on`，鼠标事件由 tmux 接管。好处是滚轮能滚动 tmux 的回滚缓冲；代价是在 VS Code 集成终端里，单击文字会把光标定位到输入行，拖拽选字必须按 `Option` 绕过且变成列选择，复制会带出多余文字。
 
-当前保持默认 `mouse on`（未创建 `~/.tmux.conf`），因为上下滚动历史比选字复制更常用。
+当前保持默认 `mouse on`（`~/.tmux.conf` 里只开启了下面的扩展键，未改鼠标模式），因为上下滚动历史比选字复制更常用。
 
 ```bash
 # 查看当前状态
@@ -182,3 +182,17 @@ tmux set -g mouse on
 ```
 
 写入 `~/.tmux.conf` 的 `set -g mouse off` 可持久化关闭，但有副作用：**滚轮交给 VS Code 终端后滚不到 tmux 的回滚缓冲**（tmux 把内容画在 pane 里，VS Code 只看到当前屏幕）。若确实要关闭又需要翻历史，可用 `前缀键 + [` 进入复制模式后按 PageUp/PageDown 滚动。
+
+## 多行粘贴
+
+本机 tmux 3.8 默认 `extended-keys off`，从 VS Code 的 txt 复制多行文本粘贴到 tmux 内的 CLI 输入框时，换行会被当成回车提交，导致内容被截断或变形。已在 `~/.tmux.conf` 写入 `set -g extended-keys on` 解决。
+
+```bash
+# 查看当前状态
+tmux show -g extended-keys
+
+# 运行时开启（立即生效）
+tmux set -g extended-keys on
+```
+
+已存在的 pane 可能要 `前缀键 + d` 分离后重新 `tmux attach`，或重开终端标签，才会重新协商终端能力。多行长文本也可以写到文件，在输入框用 `@文件路径` 引用，完全绕开终端粘贴。

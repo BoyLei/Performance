@@ -125,14 +125,19 @@ tmux kill-server
 
 - `dsf*` 使用 `deepseek-v4.1-flash`。
 - `hyf*` 使用 `hy4flash-free`。
-- 不带参数默认创建 `dsf1 dsf2 dsf3 dsf4Git hyf` 五个会话。
+- 不带参数默认创建 `dsf1 dsf2 dsf3 dsf4 hyf1 hyf2 hyf3` 七个会话。
+- 角色分工：
+  - `hyf1`、`hyf2`：固定做测试任务，编写测试用例、运行测试并提交测试结果给派遣方，不修改产品源代码。Codex 会话里可以编写测试用例，但真正执行测试必须交给 `hyf1`/`hyf2`。
+  - `hyf3`：接替原 `dsf4Git`，负责所有 Git 上传、全局规范修改与提交、知识库更新、文档修改以及专门派遣任务；旧的 `dsf4Git` 会话可暂留但不再派工。
+  - `dsf2`、`dsf3`、`dsf4`：默认作为其他模型派遣任务的接收方，具体职责由外部调度模型定义（例如 Codex 可同时把不同子任务派给 `dsf2` 和 `dsf3`）。
+  - `dsf1`：默认不接受任务派遣，主要由 Lei 主动手动调用。
 
 ```bash
-# 创建默认五个会话
+# 创建默认七个会话
 tmux cb -s
 
 # 创建指定名称的会话
-tmux cb -s dsf1 dsf2
+tmux cb -s dsf2 dsf3
 
 # 查看状态
 tmux cb -l
